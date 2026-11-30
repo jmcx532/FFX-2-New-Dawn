@@ -281,6 +281,24 @@ public partial class MonPrivVarsModule : FhModule
 
                     draw_od_gauge = true;
                     break;
+                case "stbv09_229":
+                    int trema_counter_address = GenericPrivVarGetter(0, 3, 0);
+
+                    enemy1_count = *(int*)trema_counter_address * 10;
+                    if (enemy1_count != 0)
+                    {
+                        enemy1_count = enemy1_count + 10;
+                    }
+                    draw_od_gauge = true;
+                    break;
+                case "stbv05_229":
+                    int bahamut_counter_address = GenericPrivVarGetter(0, 1, 0) + 0x10;
+
+                    int raw_count = *(int*)(bahamut_counter_address);
+                    enemy1_count = *(int*)(bahamut_counter_address) * 0.4167f;
+
+                    draw_od_gauge = true;
+                    break;
             }
 
             if (enemy1_count >= 100.0f)

@@ -4,6 +4,8 @@
 [FhLoad(FhGameId.FFX2)]
 public partial class FormulasModule : FhModule
 {
+    private APSystemModule? _APSystem;
+
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate int d_FUN_61B910(uint chr_id1, uint chr_id2, int cmd_base_addr, int cmd_dmg_formula, int power, int sc_gil,
             int param_7, int user_hp_remain, int user_hp_max, int param_10, int param_11, int tgt_hp_remain,
@@ -48,12 +50,13 @@ public partial class FormulasModule : FhModule
         else
         {
 
-            const int stat_mod_const = 25;
+            const int STAT_MOD_CONST = 25;
 
             uint is_enemy;
             PlySave* user_ply_save_ptr;
             int iVar2;
             PlySave* tgt_ply_save_ptr;
+            int user_chr_addr = (int)FFX2.FhCall.MsGetChr.fnptr!(user_chr_id);
             int tgt_chr_addr = (int)FFX2.FhCall.MsGetChr.fnptr!(tgt_chr_id);
             int iVar4;
             int final_damage;
@@ -90,9 +93,27 @@ public partial class FormulasModule : FhModule
             PlySave tgt_ply_save = *(PlySave*)tgt_ply_save_ptr;
 
             // MP records (for custom formulas)
-            int tgt_max_mp = *(int*)(tgt_chr_addr + 0x388);
-            int tgt_remaining_mp = *(int*)(tgt_chr_addr + 0x3B8);
-            int tgt_missing_mp = tgt_max_mp - tgt_remaining_mp;
+            int tgt_max_mp = 0;
+            int tgt_remaining_mp = 0;
+            int tgt_missing_mp = 0;
+
+            int user_max_mp = 0;
+            int user_remaining_mp = 0;
+
+            uint user_status = 0;
+
+            int battle_chr_pointer = FhUtil.get_at<int>(0xa0ebac);
+            if (battle_chr_pointer != 0)
+            {
+                tgt_max_mp = *(int*)(tgt_chr_addr + 0x388);
+                tgt_remaining_mp = *(int*)(tgt_chr_addr + 0x3B8);
+                tgt_missing_mp = tgt_max_mp - tgt_remaining_mp;
+
+
+                user_max_mp = *(int*)(user_chr_addr + 0x388);
+                user_remaining_mp = *(int*)(user_chr_addr + 0x3B8);
+                user_status = *(uint*)(user_chr_addr + 0x434);
+            }
 
             //start of command damage formula evaluation
             switch (cmd_dmg_formula)
@@ -104,17 +125,17 @@ public partial class FormulasModule : FhModule
                 case 0x17:
                     user_level = (user_str + user_level) * user_str * user_level / 1024 + user_str;
 
-                    final_damage = (int)user_level * (270 - tgt_def) / 255; //Apply defense
-                    //final_damage = (int)((user_level) * (1.0 / (1.0 + Math.Pow(tgt_def / 100.0, 1.5))));
+                    //final_damage = (int)user_level * (270 - tgt_def) / 255; //Apply defense
+                    final_damage = (int)((user_level) * (1.0 / (1.0 + Math.Pow(tgt_def / 150.0, 1.4))));
 
-                    final_damage = final_damage * (user_str_mod + stat_mod_const) / stat_mod_const;
-                    final_damage = final_damage * (stat_mod_const - tgt_def_mod) / stat_mod_const;
+                    final_damage = final_damage * (user_str_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
+                    final_damage = final_damage * (STAT_MOD_CONST - tgt_def_mod) / STAT_MOD_CONST;
                     goto LAB_PHYS_AND_SPECIAL_MAGIC;
                 //Ignore Defense
                 case 1:
                     user_level = (user_str + user_level) * user_str * user_level / 1024 + user_str;
-                    final_damage = (int)user_level * (user_str_mod + stat_mod_const) / stat_mod_const;
-                    final_damage = final_damage * (stat_mod_const - tgt_def_mod) / stat_mod_const;
+                    final_damage = (int)user_level * (user_str_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
+                    final_damage = final_damage * (STAT_MOD_CONST - tgt_def_mod) / STAT_MOD_CONST;
                     final_damage = final_damage * power / 16;
                     goto LAB_IGNORE_DEF_MDEF;
                 //Magic formula
@@ -122,8 +143,8 @@ public partial class FormulasModule : FhModule
                     final_damage = (int)((user_mag + user_level * 2));
                     final_damage = final_damage * (power * power) / 64;
 
-                    final_damage = final_damage * (270 - tgt_magdef) / 255; //Apply defense
-                    //final_damage = (int)(final_damage * (1.0 / (1.0 + Math.Pow(tgt_magdef / 100.0, 1.5))));
+                    //final_damage = final_damage * (270 - tgt_magdef) / 255; //Apply defense
+                    final_damage = (int)(final_damage * (1.0 / (1.0 + Math.Pow(tgt_magdef / 150.0, 1.4))));
 
                     goto MAGIC_APPLY_STAGE_MODIFIERS;
                 //Ignore Magic Defense
@@ -131,8 +152,8 @@ public partial class FormulasModule : FhModule
                     final_damage = (int)((user_mag + user_level * 2));
                     final_damage = final_damage * (power * power) / 64;
                 MAGIC_APPLY_STAGE_MODIFIERS:
-                    final_damage = final_damage * (user_mag_mod + stat_mod_const) / stat_mod_const;
-                    final_damage = final_damage * (stat_mod_const - tgt_magdef_mod) / stat_mod_const;
+                    final_damage = final_damage * (user_mag_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
+                    final_damage = final_damage * (STAT_MOD_CONST - tgt_magdef_mod) / STAT_MOD_CONST;
                     goto LAB_IGNORE_DEF_MDEF;
                 //Fraction of remaining HP formula
                 case 4:
@@ -146,7 +167,7 @@ public partial class FormulasModule : FhModule
                 case 6:
                     final_damage = (int)((user_mag + user_level * 2));
                     final_damage = final_damage * (power * power) / 128;
-                    final_damage = final_damage * (user_mag_mod + stat_mod_const) / stat_mod_const;
+                    final_damage = final_damage * (user_mag_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
                 LAB_IGNORE_DEF_MDEF:
                     final_damage = final_damage * iVar4 / 256;
                     break;
@@ -163,11 +184,11 @@ public partial class FormulasModule : FhModule
                 case 9:
                     user_level = (user_mag + user_level) * user_mag * user_level / 1024 + user_mag;
 
-                    final_damage = (int)user_level * (270 - tgt_magdef) / 255;
-                    //final_damage = (int)((user_level) * (1.0 / (1.0 + Math.Pow(tgt_magdef / 100.0, 1.5))));
+                    //final_damage = (int)user_level * (270 - tgt_magdef) / 255;
+                    final_damage = (int)((user_level) * (1.0 / (1.0 + Math.Pow(tgt_magdef / 150.0, 1.4))));
 
-                    final_damage = final_damage * (user_mag_mod + stat_mod_const) / stat_mod_const;
-                    final_damage = final_damage * (stat_mod_const - tgt_magdef_mod) / stat_mod_const;
+                    final_damage = final_damage * (user_mag_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
+                    final_damage = final_damage * (STAT_MOD_CONST - tgt_magdef_mod) / STAT_MOD_CONST;
                     goto LAB_PHYS_AND_SPECIAL_MAGIC;
                 //damage is target's remaining HP - 1
                 case 10:
@@ -216,6 +237,10 @@ public partial class FormulasModule : FhModule
                 //Mirror of Equity formula - deal higher damage the lower the user's HP is
                 case 0x11:
                     final_damage = ((user_hp_max - user_hp_remain) * power) / 16;
+
+                    // custom
+                    final_damage = final_damage * (user_str_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
+                    final_damage = final_damage * (STAT_MOD_CONST - tgt_def_mod) / STAT_MOD_CONST;
                     break;
                 //level based formula
                 case 0x12:
@@ -225,15 +250,15 @@ public partial class FormulasModule : FhModule
                 case 0x13:
                     final_damage = (power * user_hp_remain) / 16;
                     break;
-                //Table-Turner formula - deal mmore damage to enemies with higher defence
+                //Table-Turner formula - deal more damage to enemies with higher defence
                 case 0x14:
                     user_level = (user_str + user_level) * user_str * user_level / 1024 + user_str;
 
                     final_damage = (int)user_level * (15 + tgt_def) / 255; // Apply Defense
-                    //final_damage = (int)(user_level * (Math.Pow(tgt_def / 100.0, 1.5) / (1.0 + Math.Pow(tgt_def / 100.0, 1.5))));
+                    //final_damage = (int)(user_level * (Math.Pow(tgt_def / 150.0, 1.4) / (1.0 + Math.Pow(tgt_def / 150.0, 1.4))));
 
-                    final_damage = final_damage * (user_str_mod + stat_mod_const) / stat_mod_const;
-                    final_damage = final_damage * (stat_mod_const + tgt_def_mod) / stat_mod_const;
+                    final_damage = final_damage * (user_str_mod + STAT_MOD_CONST) / STAT_MOD_CONST;
+                    final_damage = final_damage * (STAT_MOD_CONST + tgt_def_mod) / STAT_MOD_CONST;
 
                     if (*(byte*)(tgt_chr_addr + 0x439) > 0) { final_damage = final_damage * 4; } // Protect cancels out and doubles damage
                 LAB_PHYS_AND_SPECIAL_MAGIC:
@@ -246,18 +271,19 @@ public partial class FormulasModule : FhModule
                     //if command has weak delay flag set
                     if ((*(uint*)(cmd_base_addr + 0x14) & 0x1000) != 0)
                     {
-                        //final_damage = DAT_00df8ea0;
+                        //final_damage = DAT_00df7ea0;
                         final_damage = FhUtil.get_at<int>(0x9F7EA0);
                     }
                     //if command has strong delay flag set
                     if ((*(uint*)(cmd_base_addr + 0x14) & 0x2000) != 0)
                     {
-                        //final_damage = final_damage + _DAT_00df8ea4;
+                        //final_damage = final_damage + _DAT_00df7ea4;
                         final_damage = final_damage + FhUtil.get_at<int>(0x9F7EA4);
                     }
                     break;
                 // Target current MP * 1000
                 case 25:
+
                     final_damage = tgt_remaining_mp * 1000;
                     break;
                 case 26:
@@ -265,10 +291,25 @@ public partial class FormulasModule : FhModule
                     break;
                 //Custom MP Missing damage formula
                 case 27:
-
                     //final_damage = tgt_hp_max * power / 16;
                     power = (power * 10) + (power * tgt_missing_mp); // mp effect
                     final_damage = tgt_hp_max * power / 100;
+                    break;
+                case 28:
+                    user_level = (user_str + user_level) * user_str * user_level / 1024 + user_str;
+
+                    //final_damage = (int)user_level * (270 - tgt_def) / 255; //Apply defense
+                    final_damage = (int)((user_level) * (1.0 / (1.0 + Math.Pow(tgt_def / 150.0, 1.4)))); // apply defense
+
+                    final_damage = final_damage * (user_str_mod + STAT_MOD_CONST) / STAT_MOD_CONST; // apply STR up/down
+                    final_damage = final_damage * (STAT_MOD_CONST - tgt_def_mod) / STAT_MOD_CONST; // apply DEF up/down
+
+                    //apply HP Power bonus
+                    int power_bonus = ((user_hp_remain * 16) / user_hp_max) + (user_hp_remain / 1000);
+                    power = power + power_bonus;
+
+                    final_damage = final_damage * power / 16; // damage constant
+                    final_damage = final_damage * iVar4 / 256; // randomisation
                     break;
 
             }//what is this one? param_11 and param_10 are only used here. No item, monmagic or command uses this
@@ -293,38 +334,37 @@ public partial class FormulasModule : FhModule
                 final_damage = -final_damage;
             }
 
-            // Cat Nip boosts damage when HP is lower
-            if (user_ply_save_ptr != null)
+
+            // Cat Nip boosts damage when HP is lower, Physicist enhances Mix, Celestial provides a Celestial Weapon type bonus
+            if (user_chr_id <= 2)
             {
-                if (user_ply_save.equipped_accessories[0] == 0x907B || user_ply_save.equipped_accessories[1] == 0x907B)
+                uint com_mix_flag = (*(uint*)(cmd_base_addr + 0x14) >> 20) & 1;
+
+                if (_APSystem!.HasMPRage(user_chr_id))
+                {
+                    final_damage = (int)((final_damage * (2L * user_hp_max - user_hp_remain)) / user_hp_max);
+                }
+
+                if (_APSystem!.HasPhysicist(user_chr_id) && com_mix_flag == 1)
+                {
+                    final_damage = final_damage * 2;
+                }
+
+                if (_APSystem!.HasCelestial(user_chr_id))
                 {
 
-                    /*
-                    int chr_base = (int)FFX2.FhCall.MsGetChr.fnptr!(user_chr_id);
-                    uint chr_status_bitfield = *(uint*)(chr_base + 0x434);
-
-                    if ((chr_status_bitfield & 0x80) != 0)
+                    // if Berserked, apply a further damage bonus in addition to the vanilla one.
+                    if ((user_status & 0x80) != 0)
                     {
-                        final_damage = (final_damage * 11) / 10;
-                    }*/
-                    final_damage = (final_damage * (2 * user_hp_max - user_hp_remain)) / user_hp_max;
+                        final_damage = final_damage * 5 / 4;
+                    }
+
+                    double celestial_multiplier = 0.5 + ((double)user_remaining_mp / user_max_mp);
+                    final_damage = (int)(final_damage * celestial_multiplier);
 
                 }
+
             }
-
-            /*
-            Chr* ptr_tgt_chr = FFX2.FhCall.MsGetChr.fnptr!(tgt_chr_id);
-            int tgt_chr_addr = (int)ptr_tgt_chr;
-
-            ushort tgt_id = *(ushort*)(tgt_chr_addr + 0xe);
-            byte chr_num = *(byte*)(tgt_chr_addr + 0x11);
-            uint is_creature = FFX2.FhCall.MsBtlMonsterSaveNumCheck.fnptr!(chr_num);
-
-            if (tgt_id == 0x10E8 && is_creature == 0 && final_damage > 0 && final_damage < 9998)
-            {
-                final_damage = 1;
-            }
-            */
 
             return final_damage;
 
@@ -335,7 +375,8 @@ public partial class FormulasModule : FhModule
     public override bool init(FhModContext mod_context, FileStream global_state_file)
     {
 
-        return FUN_61B910.hook(this, h_FUN_61B910);
+        return FUN_61B910.hook(this, h_FUN_61B910)
+        && new FhModuleHandle<APSystemModule>(this).try_get_module(out _APSystem);
         //&& FFX2.FhCall.MsGetRamChrMonster.hook(this, h_MsGetRamChrMonster)
         //&& MsGetSavePlayerPtr.hook(this, h_MsGetSavePlayerPtr);
     }

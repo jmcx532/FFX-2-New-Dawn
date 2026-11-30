@@ -1,6 +1,6 @@
 ﻿/// <remarks>
 ///     Makes it easier to access the Ruin Depths section of the Chocobo Ranch.
-///     
+///
 ///     Sets the appropriate save flags at the beginning of the Yojimbo fight in
 ///     the Cavern of the Stolen Fayth.
 /// </remarks>
@@ -23,7 +23,7 @@ public partial class ChocoboRanchModule : FhModule
         MsBattleExe.chain_from(h_MsBattleExe).fnptr!(arg1, arg2, arg3, arg4);
 
         // current encounter is ffx-2.exe+9f9216
-        byte* current_encounter_string = FhUtil.ptr_at<byte>(0x9F9216);
+        byte* current_encounter_string = FhUtil.ptr_at<byte>(0x9F8216);
 
         Span<byte> buf = stackalloc byte[40];
         // read ability bytes into buffer
@@ -46,19 +46,19 @@ public partial class ChocoboRanchModule : FhModule
             for (int i = 0; i < 5; i++)
             {
                 // Set chocobo Current levels
-                FhUtil.set_at<byte>(0x9fa1f8 + i, 5);
+                FhUtil.set_at<byte>(0x9f91f8 + i, 5);
 
                 // Set chocobo Max levels
-                FhUtil.set_at<byte>(0x9fa206 + i, 5);
+                FhUtil.set_at<byte>(0x9f9206 + i, 5);
 
                 // Set chocobo Natures
-                FhUtil.set_at<byte>(0x9fa21c + i, 1);
+                FhUtil.set_at<byte>(0x9f921c + i, 1);
 
                 // Set chocobo Heart Values
-                FhUtil.set_at<byte>(0x9fa22a + i, 100);
+                FhUtil.set_at<byte>(0x9f922a + i, 100);
 
                 // Set successful dispatches at each level
-                FhUtil.set_at<byte>(0x9f9997 + i, 5);
+                FhUtil.set_at<byte>(0x9f8997 + i, 5);
 
             }
 

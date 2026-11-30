@@ -60,10 +60,6 @@ public partial class X2DSUnlimitModule : FhModule {
                 else if (job_id == 0x5021) {
                     WriteChrName(CharName.Kimahri, 0);
                 }
-                else if (job_id == 0x501D)
-                {
-                    WriteChrName(CharName.Kimahri, 0);
-                }
                 else {
                     WriteChrName(CharName.Yuna, 0);
                 }
@@ -76,10 +72,6 @@ public partial class X2DSUnlimitModule : FhModule {
                 else if (job_id == 0x5021) {
                     WriteChrName(CharName.Tidus, 1);
                 }
-                else if (job_id == 0x501E)
-                {
-                    WriteChrName(CharName.Tidus, 1);
-                }
                 else {
                     WriteChrName(CharName.Rikku, 1);
                 }
@@ -90,10 +82,6 @@ public partial class X2DSUnlimitModule : FhModule {
                     WriteChrName(CharName.Ormi, 2);
                 }
                 else if (job_id == 0x5021) {
-                    WriteChrName(CharName.Seymour, 2);
-                }
-                else if (job_id == 0x501F)
-                {
                     WriteChrName(CharName.Seymour, 2);
                 }
                 else {

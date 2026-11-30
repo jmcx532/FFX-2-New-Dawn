@@ -1,20 +1,21 @@
 ﻿/// <remarks>
-///     Makes it easier to access the Level 5 Experiment fight..
-///     
-///     Sets the appropriate save flags after the Experiment uses it's death animation command.
+///     Makes it easier to access the Level 5 Experiment fight.
+///     Allows you to obtain Force of Nature in the first proper runthrough of the New Cave.
+///
+///     Sets the appropriate save flags after the Experiment / Machina Panzer uses it's death animation command.
 /// </remarks>
 
 namespace Fahrenheit.Mods.NewDawn;
 
 [FhLoad(FhGameId.FFX2)]
-public partial class DjoseExperimentModule : FhModule
+public partial class QOLModule : FhModule
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate uint d_MsCommandExe(uint chr_id, int arg2, int arg3);
     public static FhMethodHandle<d_MsCommandExe> MsCommandExe
         => new(new FhMethodLocation("FFX-2.exe", 0x2402c0));
 
-    public DjoseExperimentModule() { }
+    public QOLModule() { }
 
     public unsafe uint h_MsCommandExe(uint chr_id, int arg2, int arg3)
     {
@@ -40,7 +41,17 @@ public partial class DjoseExperimentModule : FhModule
 
         }
 
-        return original_result;
+        //Machina Panzer death animation
+        if (command_used == 0x41B4)
+        {
+            // 0x9F8510 + 0x47D
+            byte new_cave_bitfield = FhUtil.get_at<byte>(0x9f898d);
+            FhUtil.set_bit<byte>(ref new_cave_bitfield, 0, true);
+
+            FhUtil.set_at<byte>(0x9f898d, new_cave_bitfield);
+        }
+
+            return original_result;
     }
 
     public override bool init(FhModContext mod_context, FileStream global_state_file)

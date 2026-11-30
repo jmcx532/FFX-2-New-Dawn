@@ -21,18 +21,6 @@ public partial class X2DSUnlimitModule : FhModule {
 
         // Chr + is character model, Chr + 8 is character motion
         switch (original_model) {
-            case 974:
-                *(int*)(chr_base_addr + 4) = 0x1139;
-                *(int*)(chr_base_addr + 8) = 0x1139;
-                return chr_id;
-            case 975:
-                *(int*)(chr_base_addr + 4) = 0x113D;
-                *(int*)(chr_base_addr + 8) = 0x113D;
-                return chr_id;
-            case 976:
-                *(int*)(chr_base_addr + 4) = 0x113F;
-                *(int*)(chr_base_addr + 8) = 0x113F;
-                return chr_id;
             //Yuna Gunner model
             case 1:
                 ushort y_ds_record = *(ushort*)(party_ds_record_base);
@@ -80,7 +68,7 @@ public partial class X2DSUnlimitModule : FhModule {
                     return chr_id;
                 }
                 return chr_id;
-            
+
             default:
                 return original_result;
         }

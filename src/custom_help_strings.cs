@@ -34,19 +34,32 @@ public partial class CustomHelpStringsModule : FhModule
         new(new FhMethodLocation("FFX-2.exe", 0x392ca0));
 
 
-    private static nint[] command_help_strings = new nint[7];
+    private static nint[] command_help_strings = new nint[19];
     private static string[] _command_help_strings = [
-        "Attack one enemy, piercing certain kinds of armor.", // P. Attack
+        "Attack one enemy, piercing certain kinds of armor. User gains 1 MP.", // P. Attack
+        "Attack one enemy. User gains 1 MP.", // Attack
+        "Attack one enemy. User gains 2 MP.", // Attack (Thief, Logos)
         "Press {BTN:33} repeatedly during allotted time for multiple hits. Hits have a chance to restore MP.", // Trigger Happy
         "Strike quickly with reduced recovery time.", // Quick Shot
         "Restore MP and raise the user's Strength and Accuracy.", // Nonpareil
         "Boost offenses at the cost of defense.", // Eclipse
         "Restore MP and raise the user's Magic.", // Focus
         "Restore MP and raise the user's Strength.", // Hone Edge
+        "Maximise the party's defenses while you dance.", // Magical Masque
+        "Boost the party's max HP and grants Regen while dancing.", // Carnival Cancan
+        "Raise the party's Accuracy and Evasion.", // Perfect Pitch
+        "Restore MP to the party and raise Magic Defense.", // Enchant
+        "Steal rare items, gil and HP from one enemy.", // Master Thief
+        "Damage one enemy by rolling two dice. Hits have a chance to restore MP.", // Two Dice
+        "Damage all enemies by rolling four dice. Hits have a chance to restore MP.", // Four Dice
+        "Greatly reduces physical and magical damage inflicted upon the user.", // Excellence
+        "Attack with bullets containing fiend skills. 1 MP is refunded per hit.", // Blue Bullet
+        "Boost the user's Strength but lose control of her actions. Restores MP.", // Berserk
     ];
 
+    // Module constructor
     public unsafe CustomHelpStringsModule() {
-        
+
         // TODO: Remove the IMPLICIT_CJK_EXTENSION flag once names are fully translated
         for (int i = 0; i < command_help_strings.Length; i++)
         {
@@ -58,10 +71,11 @@ public partial class CustomHelpStringsModule : FhModule
         }
     }
 
+    // Hooked functions
     public unsafe int h_MsGetComData(uint id, byte* arg2) {
         return _MsGetComData.chain_from(h_MsGetComData).fnptr!(id, arg2);
     }
-        
+
     public unsafe void h_TOGetEasyMesWH(byte* param_1, float* param_2, float* param_3)
     {
         TOGetEasyMesWH.chain_from(h_TOGetEasyMesWH).fnptr!(param_1, param_2, param_3);
@@ -78,7 +92,7 @@ public partial class CustomHelpStringsModule : FhModule
 
         float* DAT_011b7cf0 = FhUtil.ptr_at<float>(0xdb7cf0);
         float* DAT_011b7cf4 = FhUtil.ptr_at<float>(0xdb7cf4);
-        
+
         byte* DAT_011b7d00 = FhUtil.ptr_at<byte>(0xdb7d00);
 
         // buffer clear
@@ -96,29 +110,70 @@ public partial class CustomHelpStringsModule : FhModule
             case 0x30c3:
                 ptr_help = (byte*)command_help_strings[0];
                 break;
-            case 0x3032:
+            case 0x302c:
+            case 0x3030:
+            case 0x3031:
+            case 0x312f:
+            case 0x3123:
+            case 0x312e:
                 ptr_help = (byte*)command_help_strings[1];
+                break;
+            case 0x302E:
+            case 0x321B:
+                ptr_help = (byte*)command_help_strings[2];
+                break;
+            case 0x3032:
+                ptr_help = (byte*)command_help_strings[3];
                 break;
             case 0x306D:
             case 0x31F5:
-                ptr_help = (byte*)command_help_strings[2];
-                break;
-            case 0x3079:
-                ptr_help = (byte*)command_help_strings[3];
-                break;
-            case 0x308B:
                 ptr_help = (byte*)command_help_strings[4];
                 break;
-            case 0x30A3:
+            case 0x3079:
                 ptr_help = (byte*)command_help_strings[5];
                 break;
-            case 0x3043:
+            case 0x308B:
                 ptr_help = (byte*)command_help_strings[6];
+                break;
+            case 0x30A3:
+                ptr_help = (byte*)command_help_strings[7];
+                break;
+            case 0x3043:
+                ptr_help = (byte*)command_help_strings[8];
+                break;
+            case 0x3096:
+                ptr_help = (byte*)command_help_strings[9];
+                break;
+            case 0x3098:
+                ptr_help = (byte*)command_help_strings[10];
+                break;
+            case 0x30A1:
+                ptr_help = (byte*)command_help_strings[11];
+                break;
+            case 0x30A4:
+                ptr_help = (byte*)command_help_strings[12];
+                break;
+            case 0x30C5:
+                ptr_help = (byte*)command_help_strings[13];
+                break;
+            case 0x30EB:
+                ptr_help = (byte*)command_help_strings[14];
+                break;
+            case 0x30EC:
+                ptr_help = (byte*)command_help_strings[15];
+                break;
+            case 0x31EF:
+                ptr_help = (byte*)command_help_strings[16];
+                break;
+            case 0x300a:
+                ptr_help = (byte*)command_help_strings[17];
+                break;
+            case 0x3089:
+                ptr_help = (byte*)command_help_strings[18];
                 break;
 
         }
 
-        //fn call
         TOGetEasyMesWH.chain_from(h_TOGetEasyMesWH).fnptr!(ptr_help, DAT_011b7cf0, DAT_011b7cf4);
 
         // buffer fill
@@ -131,14 +186,13 @@ public partial class CustomHelpStringsModule : FhModule
             new ReadOnlySpan<byte>(ptr_help, length + 1).CopyTo(destination);
         }
 
-        //
         int DAT_011b7ce0 = FhUtil.get_at<int>(0xdb7ce0);
         if (DAT_011b7ce0 != 1)
         {
             FhUtil.set_at<int>(0xdb7ce0, 1);
             FhUtil.set_at<int>(0xdb7ce8, 0);
         }
-            
+
     }
 
     /// <summary>
@@ -150,7 +204,6 @@ public partial class CustomHelpStringsModule : FhModule
     {
         uint out_data_base = 0;
         ushort* puVar4;
-
 
         if((id >> 0xc & 0xfff) == 3)
         {
@@ -170,24 +223,66 @@ public partial class CustomHelpStringsModule : FhModule
                 case 0x30c3:
                     pkt->help_loc = command_help_strings[0];
                     break;
-                case 0x3032:
+                case 0x302c:
+                case 0x3030:
+                case 0x3031:
+                case 0x312f:
+                case 0x3123:
+                case 0x312e:
                     pkt->help_loc = command_help_strings[1];
+                    break;
+                case 0x302E:
+                case 0x321B:
+                    pkt->help_loc = command_help_strings[2];
+                    break;
+                case 0x3032:
+                    pkt->help_loc = command_help_strings[3];
                     break;
                 case 0x306D:
                 case 0x31F5:
-                    pkt->help_loc = command_help_strings[2];
-                    break;
-                case 0x3079:
-                    pkt->help_loc = command_help_strings[3];
-                    break;
-                case 0x308B:
                     pkt->help_loc = command_help_strings[4];
                     break;
-                case 0x30A3:
+                case 0x3079:
                     pkt->help_loc = command_help_strings[5];
                     break;
-                case 0x3043:
+                case 0x308B:
                     pkt->help_loc = command_help_strings[6];
+                    break;
+                case 0x30A3:
+                    pkt->help_loc = command_help_strings[7];
+                    break;
+                case 0x3043:
+                    pkt->help_loc = command_help_strings[8];
+                    break;
+                case 0x3096:
+                    pkt->help_loc = command_help_strings[9];
+                    break;
+                case 0x3098:
+                    pkt->help_loc = command_help_strings[10];
+                    break;
+                case 0x30A1:
+                    pkt->help_loc = command_help_strings[11];
+                    break;
+                case 0x30A4:
+                    pkt->help_loc = command_help_strings[12];
+                    break;
+                case 0x30C5:
+                    pkt->help_loc = command_help_strings[13];
+                    break;
+                case 0x30EB:
+                    pkt->help_loc = command_help_strings[14];
+                    break;
+                case 0x30EC:
+                    pkt->help_loc = command_help_strings[15];
+                    break;
+                case 0x31EF:
+                    pkt->help_loc = command_help_strings[16];
+                    break;
+                case 0x300A:
+                    pkt->help_loc = command_help_strings[17];
+                    break;
+                case 0x3089:
+                    pkt->help_loc = command_help_strings[18];
                     break;
 
             }
@@ -198,7 +293,7 @@ public partial class CustomHelpStringsModule : FhModule
         {
             TOGetRomData.chain_from(h_TOGetRomData).fnptr!(id, pkt);
         }
-           
+
     }
 
     public unsafe override bool init(FhModContext mod_context, FileStream global_state_file)

@@ -12,22 +12,6 @@ public partial class X2DSUnlimitModule : FhModule {
         */
 
         // Freelancer Replacements
-        if (chr_id == 0 && job_id == 0x501d)
-        {
-            return 261; // Kimahri
-        }
-
-        if (chr_id == 1 && job_id == 0x501e)
-        {
-            return 263; // Tidus
-        }
-
-        if (chr_id == 2 && job_id == 0x501f)
-        {
-            return 264; // Seymour
-        }
-
-        // Freelancer Replacements
         if (chr_id == 0 && job_id == 0x5020) {
             return 257; // Leblanc
         }

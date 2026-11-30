@@ -9,7 +9,7 @@ public partial class X2DSUnlimitModule : FhModule
     /// See param_1 info for details on this functions 2 callers.
     /// </summary>
     /// <param name="param_1"></param> -  is 0x25 on spherechange (790c90), 0x12 on Tri/Y/V Menu open (71003fc90_761300)
-    /// <param name="param_2"></param> - is a TOFaceIndexResult (790c90) - 
+    /// <param name="param_2"></param> - is a TOFaceIndexResult (790c90) -
     /// <param name="param_3"></param> - P3 is a large number, possibly memory address
     public void h_TODVDFileReadNonBlock(int param_1, int param_2, int param_3)
     {
@@ -66,4 +66,19 @@ public partial class X2DSUnlimitModule : FhModule
         */
     }
 
+    public uint h_MsGetSaveConfigChangeEffect()
+    {
+        return 2;
+        //uint result = FFX2.FhCall.MsGetSaveConfigChangeEffect.fnptr!();
+        //_logger.Info("SaveChangeEffect: " + result.ToString());
+        //return FFX2.FhCall.MsGetSaveConfigChangeEffect.fnptr!();
+    }
+
+    public int h_MsGetRamConfigChangeEffect()
+    {
+        return 2;
+        //int result = FFX2.FhCall.MsGetRamConfigChangeEffect.fnptr!();
+        //_logger.Info("RamChangeEffect: " + result.ToString());
+        //return FFX2.FhCall.MsGetRamConfigChangeEffect.fnptr!();
+    }
 }

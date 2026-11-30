@@ -5,6 +5,7 @@ public struct DamageBufferStatus
 {
 
     [FieldOffset(0x30)] public byte chain_count;
+    [FieldOffset(0x31)] public byte back_attack;
     [FieldOffset(0x34)] public uint chr_inflicted_statuses;
 
     [FieldOffset(0x50)] public uint chr_unknown1_statuses;
@@ -19,13 +20,21 @@ public partial class APSystemModule : FhModule {
 
     public const int MP_ALTERATION_CURSE = 5;
 
-    #region LocalState
+    #region State
     public static bool y_mp_booster;
     public static bool r_mp_booster;
     public static bool p_mp_booster;
     public static bool y_mp_rage;
     public static bool r_mp_rage;
     public static bool p_mp_rage;
+
+    public static bool y_physicist;
+    public static bool r_physicist;
+    public static bool p_physicist;
+
+    public static bool y_celestial;
+    public static bool r_celestial;
+    public static bool p_celestial;
 
     private class APSystemState
     {
@@ -35,6 +44,14 @@ public partial class APSystemModule : FhModule {
         public bool y_mp_rage { get; set; }
         public bool r_mp_rage { get; set; }
         public bool p_mp_rage { get; set; }
+
+        public bool y_physicist { get; set; }
+        public bool r_physicist { get; set; }
+        public bool p_physicist { get; set; }
+
+        public bool y_celestial { get; set; }
+        public bool r_celestial { get; set; }
+        public bool p_celestial { get; set; }
 
         public APSystemState()
         {
@@ -46,10 +63,51 @@ public partial class APSystemModule : FhModule {
             r_mp_rage = APSystemModule.r_mp_rage;
             p_mp_rage = APSystemModule.p_mp_rage;
 
+            y_physicist = APSystemModule.y_physicist;
+            r_physicist = APSystemModule.r_physicist;
+            p_physicist = APSystemModule.p_physicist;
+
+            y_celestial = APSystemModule.y_celestial;
+            r_celestial = APSystemModule.r_celestial;
+            p_celestial = APSystemModule.p_celestial;
+
         }
 
     }
-    #endregion LocalState
+
+    //State helpers
+    public bool HasMPRage(uint chr_id) => chr_id switch
+    {
+        0 => y_mp_rage,
+        1 => r_mp_rage,
+        2 => p_mp_rage,
+        _ => false,
+    };
+
+    public bool HasMPBooster(uint chr_id) => chr_id switch
+    {
+        0 => y_mp_booster,
+        1 => r_mp_booster,
+        2 => p_mp_booster,
+        _ => false,
+    };
+
+    public bool HasPhysicist(uint chr_id) => chr_id switch
+    {
+        0 => y_physicist,
+        1 => r_physicist,
+        2 => y_physicist,
+        _ => false,
+    };
+
+    public bool HasCelestial(uint chr_id) => chr_id switch
+    {
+        0 => y_celestial,
+        1 => r_celestial,
+        2 => y_celestial,
+        _ => false,
+    };
+    #endregion State
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int MsGetComData(uint arg1, byte* arg2);
@@ -178,7 +236,7 @@ public partial class APSystemModule : FhModule {
 
     /// <summary>
     ///     Read character auto-abilities and set Local State flags.
-    ///     On battle start, force character's current MP to be 3. (Only works for player characters)
+    ///     On battle start, force character's current MP to be 3. (Only for player characters)
     /// </summary>
     /// <param name="chr_id"></param>
     /// <param name="ram"></param>
@@ -194,6 +252,8 @@ public partial class APSystemModule : FhModule {
         {
             y_mp_booster = false;
             y_mp_rage = false;
+            y_physicist = false;
+            y_celestial = false;
 
             *(uint*)(chr_addr + 0x3b8) = 3; // Starting MP is 3
         }
@@ -201,6 +261,8 @@ public partial class APSystemModule : FhModule {
         {
             r_mp_booster = false;
             r_mp_rage = false;
+            r_physicist = false;
+            r_celestial = false;
 
             *(uint*)(chr_addr + 0x3b8) = 3; // Starting MP is 3
         }
@@ -208,6 +270,8 @@ public partial class APSystemModule : FhModule {
         {
             p_mp_booster = false;
             p_mp_rage = false;
+            p_physicist = false;
+            p_celestial = false;
 
             *(uint*)(chr_addr + 0x3b8) = 3; // Starting MP is 3
         }
@@ -255,6 +319,39 @@ public partial class APSystemModule : FhModule {
                 }
             }
 
+            // Physicist
+            if (a_ability == 0x8008)
+            {
+                switch (chr_id)
+                {
+                    case 0:
+                        y_physicist = true;
+                        break;
+                    case 1:
+                        r_physicist = true;
+                        break;
+                    case 2:
+                        p_physicist = true;
+                        break;
+                }
+            }
+
+            // Celestial
+            if (a_ability == 0x8048)
+            {
+                switch (chr_id)
+                {
+                    case 0:
+                        y_celestial = true;
+                        break;
+                    case 1:
+                        r_celestial = true;
+                        break;
+                    case 2:
+                        p_celestial = true;
+                        break;
+                }
+            }
         }
     }
 
@@ -304,6 +401,40 @@ public partial class APSystemModule : FhModule {
             }
         }
 
+        // Physicist
+        if (ability_id == 0x8008)
+        {
+            switch (chr_id)
+            {
+                case 0:
+                    y_physicist = true;
+                    break;
+                case 1:
+                    r_physicist = true;
+                    break;
+                case 2:
+                    p_physicist = true;
+                    break;
+            }
+        }
+
+        // Celestial
+        if (ability_id == 0x8048)
+        {
+            switch (chr_id)
+            {
+                case 0:
+                    y_celestial = true;
+                    break;
+                case 1:
+                    r_celestial = true;
+                    break;
+                case 2:
+                    p_celestial = true;
+                    break;
+            }
+        }
+
         return original_result;
 
     }
@@ -327,11 +458,12 @@ public partial class APSystemModule : FhModule {
 
         ushort com_last_used = *(ushort*)(chr_addr + 0x870);
 
-        // Restore MP to character on turn start - Yuna Freelancer (Leblanc gets 2 MP)
+        // Restore MP to character on turn start - Yuna Freelancer (Leblanc gets 1/4 max MP)
         ushort current_dressphere = *(ushort*)(chr_addr + 0x86a);
         if (chr_id == 0 && current_dressphere == 0x5020)
         {
-            APRestoreMP(chr_id, -2);
+            uint leblanc_restore_amount = *(uint*)(y_addr + 0x388) / 4;
+            APRestoreMP(chr_id, (int)-leblanc_restore_amount);
         }
         else
         {
@@ -339,7 +471,10 @@ public partial class APSystemModule : FhModule {
             if (chr_id == 1 && current_dressphere == 0x501A)
             {
                 APRestoreMP(chr_id, -2);
-            }else if (com_last_used != 0x31ea) // Doesn't restore MP if Time Trip was used - that command refills MP
+            }
+            // Don't restore MP if Time Trip was used - that command refills MP.
+            // Or Teleport so it can't be spammed to regain MP.
+            else if (com_last_used != 0x31ea && com_last_used != 0x31ee)
             {
                 APRestoreMP(chr_id, -1); // default case
             }
@@ -381,10 +516,10 @@ public partial class APSystemModule : FhModule {
     }
 
     /// <summary>
-    ///
+    ///    Make Cursed characters who have Spellspring require MP.
     /// </summary>
     /// <param name="chr_id"></param>
-    /// <param name="cmd_id"></param>
+    /// <param name="com_id"></param>
     /// <param name="param_3"></param>
     /// <param name="param_4"></param>
     /// <returns></returns>
@@ -414,6 +549,7 @@ public partial class APSystemModule : FhModule {
 
     /// <summary>
     ///     Changes Magic Booster, Half/One MP Cost and Spellspring behaviour.
+    ///     Curse increases MP cost.
     /// </summary>
     /// <param name="chr_id"></param>
     /// <param name="cmd_id"></param>
@@ -613,16 +749,20 @@ public partial class APSystemModule : FhModule {
             }
         }
 
-        // If Teleport is used, restore 1 MP.
-        if (com_id == 0x31ee)
+        switch (com_id)
         {
-            APRestoreMP(chr_id, -1);
-        }
-
-        // If Time Trip is used, restore 10 MP.
-        if (com_id == 0x31ea)
-        {
-            APRestoreMP(chr_id, -10);
+            // Express
+            case 0x31eb:
+                APRestoreMP(chr_id, -1);
+                break;
+            // Angelsong
+            case 0x309b:
+                APRestoreMP(chr_id, -2);
+                break;
+            // Time Trip
+            case 0x31ea:
+                APRestoreMP(chr_id, -10);
+                break;
         }
 
         return FFX2.FhCall.MsCommandComplete.chain_from(h_MsCommandComplete).fnptr!(chr_id, param_2, param_3);
@@ -630,27 +770,32 @@ public partial class APSystemModule : FhModule {
 
 
     /// <summary>
-    /// some command / damage function - restore 1 MP on Attack, DK has chance to restore MP when damaged etc.
+    ///     Some command / damage function - restore 1 MP on Attack, DK has chance to restore MP when damaged etc.
     /// </summary>
     /// <param name="user_id"></param>
     /// <param name="user"></param>
     /// <param name="target_id"></param>
     /// <param name="target"></param>
-    /// <param name="cmd_id"></param>
+    /// <param name="com_id"></param>
     /// <param name="cmd_addr"></param>
     /// <param name="user_MsCommandGetTop"> CommandTop </param>
     /// <param name="param_8"> DamageBufferStatus </param>
     /// <param name="param_9"></param>
     /// <param name="param_10"></param>
     /// <param name="param_11"></param>
-    public unsafe void h_FUN_6420C0(byte user_id, Chr* user, int target_id, Chr* target, uint cmd_id, uint cmd_addr, int user_MsCommandGetTop, DamageBufferStatus* param_8, uint param_9, int param_10, uint param_11) {
+    public unsafe void h_FUN_6420C0(byte user_id, Chr* user, int target_id, Chr* target, uint com_id, uint cmd_addr, int user_MsCommandGetTop, DamageBufferStatus* param_8, uint param_9, int param_10, uint param_11) {
 
-        FUN_6420C0.chain_from(h_FUN_6420C0).fnptr!(user_id, user, target_id, target, cmd_id, cmd_addr, user_MsCommandGetTop, param_8, param_9, param_10, param_11);
+        uint target_addr = (uint)target;
+
+        uint tgt_max_hp = *(uint*)(target_addr + 0x384);
+        uint tgt_hp = *(uint*)(target_addr + 0x3B4);
+        uint missing_hp = tgt_max_hp - tgt_hp;
+
+        FUN_6420C0.chain_from(h_FUN_6420C0).fnptr!(user_id, user, target_id, target, com_id, cmd_addr, user_MsCommandGetTop, param_8, param_9, param_10, param_11);
 
         DamageBufferStatus dmg_buf_sts = *(DamageBufferStatus*)param_8;
         int damage_hp = dmg_buf_sts.damage_hp;
 
-        uint target_addr = (uint)target;
         uint target_dressphere = *(ushort*)(target_addr + 0x86a);
         if (*(byte*)((target_id + 0x31 + user_MsCommandGetTop)) == 0) {
 
@@ -661,7 +806,7 @@ public partial class APSystemModule : FhModule {
                 uint user_dressphere = *(ushort*)(user_addr + 0x86a);
 
                 // Attack commands restores 1 MP
-                if ((cmd_id >= 0x302C && cmd_id <= 0x3031) || cmd_id == 0x3123 || cmd_id == 0x312E || cmd_id == 0x312F || cmd_id == 0x321b) {
+                if ((com_id >= 0x302C && com_id <= 0x3031) || com_id == 0x306D || com_id == 0x3123 || com_id == 0x312E || com_id == 0x312F || com_id == 0x321b) {
 
                     // Yuna Trainer restores 2
                     if (user_dressphere == 0x500C)
@@ -693,11 +838,11 @@ public partial class APSystemModule : FhModule {
 
                         case 0x5001:
                             // Give Trigger Happy a chance to restore MP with hits
-                            if (cmd_id == 0x3032)
+                            if (com_id == 0x3032)
                             {
                                 int x = FFX2.FhCall.MsGetRndChr.fnptr!(user_id, 0);
                                 int random = FhCall.brnd.fnptr!(x) % 10;
-                                if (random < 3)
+                                if (random < 4)
                                 {
                                     APRestoreMP(user_id, -1);
                                 }
@@ -705,7 +850,7 @@ public partial class APSystemModule : FhModule {
                             break;
                         case 0x5002:
                             // Blue Bullet commands restore 1 MP on hit
-                            if (cmd_id > 0x3047 && cmd_id < 0x3058)
+                            if (com_id > 0x3047 && com_id < 0x3058)
                             {
                                 APRestoreMP(user_id, -1);
                             }
@@ -722,7 +867,7 @@ public partial class APSystemModule : FhModule {
                         case 0x501B:
                         case 0x501D:
                             // Any damage, not from Attack as that already grants AP above and not healing
-                            if ( damage_hp > 0 && cmd_id != 0x3032 && cmd_id != 0x3023 && cmd_id != 0x312E && cmd_id != 0x302D )
+                            if ( damage_hp > 0 && com_id != 0x3032 && com_id != 0x3023 && com_id != 0x312E && com_id != 0x302D )
                             {
                                 APRestoreMP(user_id, -1);
                             }
@@ -733,11 +878,6 @@ public partial class APSystemModule : FhModule {
                             dmg_buf_sts = *(DamageBufferStatus*)param_8;
                             damage_hp = dmg_buf_sts.damage_hp;
 
-
-                            uint tgt_max_hp = *(uint*)(target_addr + 0x384);
-                            uint tgt_hp     = *(uint*)(target_addr + 0x3B4);
-                            uint missing_hp = tgt_max_hp - tgt_hp;
-
                             if (damage_hp < 0 && missing_hp > 0)
                             {
                                 APRestoreMP(user_id, -1);
@@ -745,7 +885,7 @@ public partial class APSystemModule : FhModule {
                             break;
                         case 0x500D:
                             // Lady Luck - Dice commands have a chance to restore MP
-                            if (cmd_id == 0x30EB || cmd_id == 0x30EC)
+                            if (com_id == 0x30EB || com_id == 0x30EC || com_id == 0x317D || com_id == 0x317E || com_id == 0x317F || com_id == 0x3180)
                             {
                                 int x = FFX2.FhCall.MsGetRndChr.fnptr!(user_id, 0);
                                 int random = FhCall.brnd.fnptr!(x) % 10;
@@ -757,16 +897,16 @@ public partial class APSystemModule : FhModule {
                             break;
                         case 0x500F:
                             // Floral Fallal, Whirl spells generate MP
-                            if (cmd_id > 0x310e && cmd_id < 0x3113)
+                            if (com_id > 0x310e && com_id < 0x3113)
                             {
                                 APRestoreMP(user_id, -1);
                             }
                             break;
                         case 0x501c:
-                            // Psychic - Psychic Bomb generates MP
-                            if (cmd_id == 0x31E6)
+                            // Psychic - Back attacks generates MP
+                            if (damage_hp > 0 && dmg_buf_sts.back_attack == 1)
                             {
-                                APRestoreMP(user_id, *(byte*)(user_addr + 0xEC2));
+                                APRestoreMP(user_id, -2);
                             }
                             break;
                         default:
