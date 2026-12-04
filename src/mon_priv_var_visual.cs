@@ -6,23 +6,23 @@ public partial class MonPrivVarsModule : FhModule
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate int d_FUN_0072e6f0(int param_1, int param_2);
-    public static FhMethodHandle<d_FUN_0072e6f0> FUN_0072e6f0 =>
-        new(new FhMethodLocation("FFX-2.exe", 0x32e6f0));
+    public static FhCallHandle<d_FUN_0072e6f0> FUN_0072e6f0 =>
+        new(new FhCallLocation("FFX-2.exe", 0x32e6f0));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOMkpATBGauge(int param_1, int param_2, int param_3, float param_4, float param_5, uint param_6);
-    public static FhMethodHandle<d_TOMkpATBGauge> TOMkpATBGauge =>
-        new(new FhMethodLocation("FFX-2.exe", 0x3ae110));
+    public static FhCallHandle<d_TOMkpATBGauge> TOMkpATBGauge =>
+        new(new FhCallLocation("FFX-2.exe", 0x3ae110));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int* d_TOAdpATBGauge(int* _ppkt, int param_1, int param_2, int param_3, float param_4, float param_5, uint param_6);
-    public static FhMethodHandle<d_TOAdpATBGauge> TOAdpATBGauge =>
-        new(new FhMethodLocation("FFX-2.exe", 0x3a0d00));
+    public static FhCallHandle<d_TOAdpATBGauge> TOAdpATBGauge =>
+        new(new FhCallLocation("FFX-2.exe", 0x3a0d00));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOMkpStdWindowXYWH(int param_1, int param_2, int param_3, int param_4, int param_5);
-    public static FhMethodHandle<d_TOMkpStdWindowXYWH> TOMkpStdWindowXYWH =>
-        new(new FhMethodLocation("FFX-2.exe", 0x3b1910));
+    public static FhCallHandle<d_TOMkpStdWindowXYWH> TOMkpStdWindowXYWH =>
+        new(new FhCallLocation("FFX-2.exe", 0x3b1910));
 
     public MonPrivVarsModule() { }
 

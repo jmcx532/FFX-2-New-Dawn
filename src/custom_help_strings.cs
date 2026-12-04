@@ -15,26 +15,26 @@ public partial class CustomHelpStringsModule : FhModule
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int MsGetComData(uint id, byte* arg2);
-    public static FhMethodHandle<MsGetComData> _MsGetComData =>
-        new(new FhMethodLocation("FFX-2.exe", 0x225130));
+    public static FhCallHandle<MsGetComData> _MsGetComData =>
+        new(new FhCallLocation("FFX-2.exe", 0x225130));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_TOGetRomData(int id, TOGetRomDataPkt* arg2);
-    public static FhMethodHandle<d_TOGetRomData> TOGetRomData =>
-        new(new FhMethodLocation("FFX-2.exe", 0x39b2a0));
+    public static FhCallHandle<d_TOGetRomData> TOGetRomData =>
+        new(new FhCallLocation("FFX-2.exe", 0x39b2a0));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_FUN_0035D100(uint id);
-    public static FhMethodHandle<d_FUN_0035D100> FUN_0035D100 =>
-        new(new FhMethodLocation("FFX-2.exe", 0x35d100));
+    public static FhCallHandle<d_FUN_0035D100> FUN_0035D100 =>
+        new(new FhCallLocation("FFX-2.exe", 0x35d100));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_TOGetEasyMesWH(byte* param_1, float* param_2, float* param_3);
-    public static FhMethodHandle<d_TOGetEasyMesWH> TOGetEasyMesWH =>
-        new(new FhMethodLocation("FFX-2.exe", 0x392ca0));
+    public static FhCallHandle<d_TOGetEasyMesWH> TOGetEasyMesWH =>
+        new(new FhCallLocation("FFX-2.exe", 0x392ca0));
 
 
-    private static nint[] command_help_strings = new nint[19];
+    private static nint[] command_help_strings = new nint[20];
     private static string[] _command_help_strings = [
         "Attack one enemy, piercing certain kinds of armor. User gains 1 MP.", // P. Attack
         "Attack one enemy. User gains 1 MP.", // Attack
@@ -55,6 +55,7 @@ public partial class CustomHelpStringsModule : FhModule
         "Greatly reduces physical and magical damage inflicted upon the user.", // Excellence
         "Attack with bullets containing fiend skills. 1 MP is refunded per hit.", // Blue Bullet
         "Boost the user's Strength but lose control of her actions. Restores MP.", // Berserk
+        "Dance to sustain various effects. Regain MP while dancing.", // Dance
     ];
 
     // Module constructor
@@ -171,6 +172,9 @@ public partial class CustomHelpStringsModule : FhModule
             case 0x3089:
                 ptr_help = (byte*)command_help_strings[18];
                 break;
+            case 0x300c:
+                ptr_help = (byte*)command_help_strings[19];
+                break;
 
         }
 
@@ -283,6 +287,9 @@ public partial class CustomHelpStringsModule : FhModule
                     break;
                 case 0x3089:
                     pkt->help_loc = command_help_strings[18];
+                    break;
+                case 0x300c:
+                    pkt->help_loc = command_help_strings[19];
                     break;
 
             }

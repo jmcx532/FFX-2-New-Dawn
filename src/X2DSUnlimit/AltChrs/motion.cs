@@ -3,10 +3,10 @@
 /// <summary>
 /// Each dressphere has motion data present in system_01.bin, however, there is none present for Freelancer and Leblanc Goon.
 /// This data originally can be found in system_01.bin at 0x3EB6C. It consist of block of 56 bytes representing ChrRamMotionData
-/// 
+///
 /// Here you can set motion data for Freelancer and Leblanc Goon as required, see bottom of file.
 /// See jppc/battle/btl/system_01/mot_system_01.txt for vanilla examples.
-/// 
+///
 /// </summary>
 
 // this is as the data is laid out in system_01.bin - not in game memory!
@@ -48,25 +48,10 @@ public partial class X2DSUnlimitModule : FhModule {
         //int job_number = h_MsGetJobNumBasic(job_id);
 
         // handle Freelancer and Leblanc Goon
-        if (job_id > 0x501c) {
+        if (job_id > 0x501F) {
             _logger.Info("Running for FL/LG");
 
             MotionChrData motion_data = default_motion;
-
-            if (job_id == 0x501D)
-            {
-                motion_data = y_festivalist_motion;
-            }
-
-            if (job_id == 0x501E)
-            {
-                motion_data = r_festivalist_motion;
-            }
-
-            if (job_id == 0x501F)
-            {
-                motion_data = p_festivalist_motion;
-            }
 
             if (job_id == 0x5020) {
 
@@ -126,36 +111,6 @@ public partial class X2DSUnlimitModule : FhModule {
         }
     }
 
-
-    MotionChrData y_festivalist_motion = new()
-    {
-        chr_id = 0,
-        job_num = 0x1d,
-
-        mot_bin_num = 0,
-        round_frame = 16,
-        attack_frame = 26,
-
-        attack_inc_speed = 32,
-        attack_dec_speed = 32,
-        idle2_prob = 4,
-        steal_frame = 18,
-
-        motion_type = 17,
-        attack_start_dist = 170000,
-        attack_offset_dist = 69997,
-        attack_height = 0,
-
-        run_speed = 420000,
-        run_return_dist = 200000,
-        run_speed_v0 = 0,
-        run_speed_acc = 80000,
-        run_ang_v_max = 211438,
-        run_ang_acc = 35105,
-        weight = 500000,
-
-    };
-
     MotionChrData y_freelancer_motion = new(){
         chr_id = 0,
         job_num = 0x20,
@@ -188,36 +143,6 @@ public partial class X2DSUnlimitModule : FhModule {
     MotionChrData y_leblancgoon_motion = new(){
         chr_id = 0,
         job_num = 0x21,
-
-        mot_bin_num = 0,
-        round_frame = 16,
-        attack_frame = 26,
-
-        attack_inc_speed = 32,
-        attack_dec_speed = 32,
-        idle2_prob = 4,
-        steal_frame = 18,
-
-        motion_type = 17,
-        attack_start_dist = 170000,
-        attack_offset_dist = 69997,
-        attack_height = 0,
-
-        run_speed = 420000,
-        run_return_dist = 200000,
-        run_speed_v0 = 0,
-        run_speed_acc = 80000,
-        run_ang_v_max = 211438,
-        run_ang_acc = 35105,
-        weight = 500000,
-
-    };
-
-
-    MotionChrData r_festivalist_motion = new()
-    {
-        chr_id = 0,
-        job_num = 0x1e,
 
         mot_bin_num = 0,
         round_frame = 16,
@@ -297,35 +222,6 @@ public partial class X2DSUnlimitModule : FhModule {
         run_ang_v_max = 211438,
         run_ang_acc = 35105,
         weight = 500000,
-
-    };
-
-    MotionChrData p_festivalist_motion = new()
-    {
-        chr_id = 2,
-        job_num = 0x1f,
-
-        mot_bin_num = 0,
-        round_frame = 8, // 8
-        attack_frame = 38, // 38
-
-        attack_inc_speed = 32,
-        attack_dec_speed = 32,
-        idle2_prob = 4,
-        steal_frame = 0, // 0
-
-        motion_type = 193, // 193
-        attack_start_dist = 100000, // 10 (m 10000)
-        attack_offset_dist = 650000, // 6.5 (m 10000)
-        attack_height = 0, // (m 10000)
-
-        run_speed = 350000, // 35 (m 10000)
-        run_return_dist = 200000, //20 (m 10000)
-        run_speed_v0 = 0, //(m 10000)
-        run_speed_acc = 40000, //4 (m 10000)
-        run_ang_v_max = 261700, //0.2617 (m 1000000)
-        run_ang_acc = 26170, // 0.02617 (m 1000000)
-        weight = 150000, // 150 (m 10000)
 
     };
 

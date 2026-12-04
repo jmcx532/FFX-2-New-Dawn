@@ -1,17 +1,24 @@
 ﻿namespace Fahrenheit.Mods.X2DSUnlimit;
 
+/// <summary>
+///     This file implements animation fixes for certain characters. In FFX-2, 'monster' characters whether an actual monster
+///     or humanoid character such as Leblanc, Ormi or Logos haave different animation layouts to YRP.
+///
+///     This file hooks Ch_GetSysMotionID to call the correct animation when needed.
+/// </summary>
+
 [FhLoad(FhGameId.FFX2)]
 public class AtelMotionModule : FhModule {
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate uint d_Ch_GetSysMotionID(FFX2.Actor* arg1, int arg2, uint atel_motion_num);
-    public FhMethodHandle<d_Ch_GetSysMotionID> Ch_GetSysMotionID
-        => new(new FhMethodLocation("FFX-2.exe", 0x2d1640));
+    public FhCallHandle<d_Ch_GetSysMotionID> Ch_GetSysMotionID
+        => new(new FhCallLocation("FFX-2.exe", 0x2d1640));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_MsSetRamChrData();
-    public FhMethodHandle<d_MsSetRamChrData> MsSetRamChrData
-        => new(new FhMethodLocation("FFX-2.exe", 0x226f10));
+    public FhCallHandle<d_MsSetRamChrData> MsSetRamChrData
+        => new(new FhCallLocation("FFX-2.exe", 0x226f10));
 
     public unsafe void h_MsSetRamChrData()
     {
@@ -55,7 +62,7 @@ public class AtelMotionModule : FhModule {
 
                     _logger.Info("Ch_GetSysMotionID return result: " + original_result.ToString("X8"));
                 }
-                
+
 
             }
         }
@@ -105,7 +112,7 @@ public class AtelMotionModule : FhModule {
                                 return 0x10821036;
                             }
                             break;
-                        
+
                     }
 
                 }
@@ -113,7 +120,7 @@ public class AtelMotionModule : FhModule {
             }
         }
         return original_result;
-        
+
     }
 
     public unsafe override bool init(FhModContext mod_context, FileStream global_state_file)
@@ -133,7 +140,7 @@ public class AtelMotionModule : FhModule {
         if (ImGui.Button(label1))
         {
             MotionLoggingEnabled = !MotionLoggingEnabled;
-            
+
         }
 
         ImGui.End();
@@ -146,7 +153,7 @@ public class AtelMotionModule : FhModule {
 
     public override void save_local_state(FileStream local_state_file)
     {
-        
+
     }
 
 }

@@ -9,8 +9,8 @@ public partial class DamageNumbersModule : FhModule
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_MsGetChrDamagePos(uint chr_id, int* ptr_pos_x, int* ptr_pos_y);
-    public static FhMethodHandle<d_MsGetChrDamagePos> MsGetChrDamagePos
-        => new(new FhMethodLocation("FFX-2.exe", 0x212660));
+    public static FhCallHandle<d_MsGetChrDamagePos> MsGetChrDamagePos
+        => new(new FhCallLocation("FFX-2.exe", 0x212660));
 
     public DamageNumbersModule() { }
 

@@ -96,7 +96,7 @@ public partial class APSystemModule : FhModule {
     {
         0 => y_physicist,
         1 => r_physicist,
-        2 => y_physicist,
+        2 => p_physicist,
         _ => false,
     };
 
@@ -104,68 +104,68 @@ public partial class APSystemModule : FhModule {
     {
         0 => y_celestial,
         1 => r_celestial,
-        2 => y_celestial,
+        2 => p_celestial,
         _ => false,
     };
     #endregion State
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int MsGetComData(uint arg1, byte* arg2);
-    private static FhMethodHandle<MsGetComData> _MsGetComData =>
-        new(new FhMethodLocation("FFX-2.exe", 0x225130));
+    private static FhCallHandle<MsGetComData> _MsGetComData =>
+        new(new FhCallLocation("FFX-2.exe", 0x225130));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_MsSetRamChrAbility(uint chr_id, ChrRam* ram);
-    public static FhMethodHandle<d_MsSetRamChrAbility> MsSetRamChrAbility =>
-        new(new FhMethodLocation("FFX-2.exe", 0x226a20));
+    public static FhCallHandle<d_MsSetRamChrAbility> MsSetRamChrAbility =>
+        new(new FhCallLocation("FFX-2.exe", 0x226a20));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate uint d_kySetSkill(uint chr_id, uint arg2, uint ability_id, uint arg4);
-    public static FhMethodHandle<d_kySetSkill> kySetSkill =>
-        new(new FhMethodLocation("FFX-2.exe", 0x1EC940));
+    public static FhCallHandle<d_kySetSkill> kySetSkill =>
+        new(new FhCallLocation("FFX-2.exe", 0x1EC940));
 
     /* 7100228500 - Called by MsCalcHitSignal - one way the game uses this is to increase a Chr's 0xEC2 flag - increases on hits
      * Not chain count, that's a different field.
      */
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_FUN_6420C0(byte chr_id, Chr* chr, int chr_id2, Chr* chr2, uint com_id, uint cmd_addr, int param_7, DamageBufferStatus* dmg_info, uint param_9, int param_10, uint param_11);
-    public static FhMethodHandle<d_FUN_6420C0> FUN_6420C0
-        => new(new FhMethodLocation("FFX-2.exe", 0x242090));
+    public static FhCallHandle<d_FUN_6420C0> FUN_6420C0
+        => new(new FhCallLocation("FFX-2.exe", 0x242090));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate byte d_TOBtlOpenFukidashiWinStealItem(uint user_id, byte param_2, uint item, uint steal_result_code);
-    public static FhMethodHandle<d_TOBtlOpenFukidashiWinStealItem> TOBtlOpenFukidashiWinStealItem
-        => new(new FhMethodLocation("FFX-2.exe", 0x35C040));
+    public static FhCallHandle<d_TOBtlOpenFukidashiWinStealItem> TOBtlOpenFukidashiWinStealItem
+        => new(new FhCallLocation("FFX-2.exe", 0x35C040));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate byte d_TOBtlOpenFukidashiWinStealGil(uint user_id, byte param_2, uint gil_stolen);
-    public static FhMethodHandle<d_TOBtlOpenFukidashiWinStealGil> TOBtlOpenFukidashiWinStealGil
-        => new(new FhMethodLocation("FFX-2.exe", 0x35BF90));
+    public static FhCallHandle<d_TOBtlOpenFukidashiWinStealGil> TOBtlOpenFukidashiWinStealGil
+        => new(new FhCallLocation("FFX-2.exe", 0x35BF90));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_MsUseChrMP(uint chr_id, uint cmd_id, int amount);
-    public static FhMethodHandle<d_MsUseChrMP> MsUseChrMP
-        => new(new FhMethodLocation("FFx-2.exe", 0x21b8a0));
+    public static FhCallHandle<d_MsUseChrMP> MsUseChrMP
+        => new(new FhCallLocation("FFx-2.exe", 0x21b8a0));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate PlySave* d_MsGetSavePlayerPtr(uint chr_id);
-    public static FhMethodHandle<d_MsGetSavePlayerPtr> MsGetSavePlayerPtr
-        => new(new FhMethodLocation("FFX-2.exe", 0x20CC10));
+    public static FhCallHandle<d_MsGetSavePlayerPtr> MsGetSavePlayerPtr
+        => new(new FhCallLocation("FFX-2.exe", 0x20CC10));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate uint d_MsGetCommandMP(uint chr_id, uint cmd_id);
-    public static FhMethodHandle<d_MsGetCommandMP> MsGetCommandMP
-        => new(new FhMethodLocation("FFX-2.exe", 0x21acd0));
+    public static FhCallHandle<d_MsGetCommandMP> MsGetCommandMP
+        => new(new FhCallLocation("FFX-2.exe", 0x21acd0));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate uint d_MsCheckUseCommand(uint chr_id, uint com_id, int param_3, uint param_4);
-    public static FhMethodHandle<d_MsCheckUseCommand> MsCheckUseCommand
-        => new(new FhMethodLocation("FFX-2.exe", 0x21a840));
+    public static FhCallHandle<d_MsCheckUseCommand> MsCheckUseCommand
+        => new(new FhCallLocation("FFX-2.exe", 0x21a840));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int d_FUN_002428E0(uint user_id, Chr* chr_user, int target_id, Chr* chr_target, DamageBufferStatus* damage_buffer_status, int param_6, uint cmd_id, byte param_8, uint param_9, uint param_10);
-    public static FhMethodHandle<d_FUN_002428E0> FUN_002428E0
-        => new(new FhMethodLocation("FFX-2.exe", 0x2428e0));
+    public static FhCallHandle<d_FUN_002428E0> FUN_002428E0
+        => new(new FhCallLocation("FFX-2.exe", 0x2428e0));
 
     public APSystemModule() { }
 
@@ -216,7 +216,7 @@ public partial class APSystemModule : FhModule {
 
         if ( (((tgt_status_map >> 8) & 1) == 1) && damage_buffer_status->damage_mp < 0) { damage_buffer_status->damage_mp = 0; } // Curse prevents MP restoration
 
-        return FUN_002428E0.chain_from(h_FUN_002428E0).fnptr!(user_id, chr_user, target_id, chr_target, damage_buffer_status, param_6, com_id, param_8, param_9, param_10);
+        return FUN_002428E0.chain_from(h_FUN_002428E0).fnptr(user_id, chr_user, target_id, chr_target, damage_buffer_status, param_6, com_id, param_8, param_9, param_10);
     }
 
     /// <summary>

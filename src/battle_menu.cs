@@ -28,66 +28,66 @@ public partial class BattleMenuModule : FhModule
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int MsGetComData(uint arg1, byte** arg2);
-    private static FhMethodHandle<MsGetComData> _MsGetComData =>
-        new(new FhMethodLocation("FFX-2.exe", 0x225130));
+    private static FhCallHandle<MsGetComData> _MsGetComData =>
+        new(new FhCallLocation("FFX-2.exe", 0x225130));
 
     // Re-review
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOBtlDrawComSet2(int param_1, int param_2, uint chr_id, uint param_4, uint cmd_id, uint param_6);
-    public static FhMethodHandle<d_TOBtlDrawComSet2> TOBtlDrawComSet2
-        => new(new FhMethodLocation("FFX-2.exe", 0x356af0));
+    public static FhCallHandle<d_TOBtlDrawComSet2> TOBtlDrawComSet2
+        => new(new FhCallLocation("FFX-2.exe", 0x356af0));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate uint d_TOBtlGetComInfo(uint chr_id, uint com_id, ComInfo* com_info);
-    public static FhMethodHandle<d_TOBtlGetComInfo> TOBtlGetComInfo
-        => new(new FhMethodLocation("FFX-2.exe", 0x359dc0));
+    public static FhCallHandle<d_TOBtlGetComInfo> TOBtlGetComInfo
+        => new(new FhCallLocation("FFX-2.exe", 0x359dc0));
 
     // Re-review
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOMkpValueRightPackRGBA(uint number, int ftol2_result, int ftol2_result2, uint rgba);
-    public static FhMethodHandle<d_TOMkpValueRightPackRGBA> TOMkpValueRightPackRGBA
-        => new(new FhMethodLocation("FFX-2.exe", 0x3B1e20));
+    public static FhCallHandle<d_TOMkpValueRightPackRGBA> TOMkpValueRightPackRGBA
+        => new(new FhCallLocation("FFX-2.exe", 0x3B1e20));
 
     // Re-review
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate void d_TOMkpEasyMesFontLClutChrName(byte* ptr_text, float param_2, float param_3, uint param_4);
-    public static FhMethodHandle<d_TOMkpEasyMesFontLClutChrName> TOMkpEasyMesFontLClutChrName
-        => new(new FhMethodLocation("FFX-2.exe", 0x3AEb40));
+    public static FhCallHandle<d_TOMkpEasyMesFontLClutChrName> TOMkpEasyMesFontLClutChrName
+        => new(new FhCallLocation("FFX-2.exe", 0x3AEb40));
 
     // Re-review
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int d_TOAdpMesFontLXYZClutTypeRGBAChangeFontType(uint ppkt, int param_2, byte* ptr_text, float param_4, float param_5, uint param_6, int param_7, int param_8, byte r, byte g, byte b,
           byte a, byte param_13);
-    public static FhMethodHandle<d_TOAdpMesFontLXYZClutTypeRGBAChangeFontType> TOAdpMesFontLXYZClutTypeRGBAChangeFontType
-        => new(new FhMethodLocation("FFX-2.exe", 0x3a74e0));
+    public static FhCallHandle<d_TOAdpMesFontLXYZClutTypeRGBAChangeFontType> TOAdpMesFontLXYZClutTypeRGBAChangeFontType
+        => new(new FhCallLocation("FFX-2.exe", 0x3a74e0));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate int d_MsGetRamChrHP(uint chr_id);
-    public static FhMethodHandle<d_MsGetRamChrHP> MsGetRamChrHP
-        => new(new FhMethodLocation("FFX-2.exe", 0x225B00));
+    public static FhCallHandle<d_MsGetRamChrHP> MsGetRamChrHP
+        => new(new FhCallLocation("FFX-2.exe", 0x225B00));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate int d_MsGetRamChrMP(uint chr_id);
-    public static FhMethodHandle<d_MsGetRamChrMP> MsGetRamChrMP
-        => new(new FhMethodLocation("FFX-2.exe", 0x225B60));
+    public static FhCallHandle<d_MsGetRamChrMP> MsGetRamChrMP
+        => new(new FhCallLocation("FFX-2.exe", 0x225B60));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate uint d_MsGetCommandMP(uint chr_id, uint cmd_id);
-    public static FhMethodHandle<d_MsGetCommandMP> MsGetCommandMP
-        => new(new FhMethodLocation("FFX-2.exe", 0x21acd0));
+    public static FhCallHandle<d_MsGetCommandMP> MsGetCommandMP
+        => new(new FhCallLocation("FFX-2.exe", 0x21acd0));
 
     // Re-review
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOMkpComIconRGBA(uint com_id, int param_2, int param_3, byte r, byte g, byte b, byte a);
-    public static FhMethodHandle<d_TOMkpComIconRGBA> TOMkpComIconRGBA
-        => new(new FhMethodLocation("FFX-2.exe", 0x3ae920));
+    public static FhCallHandle<d_TOMkpComIconRGBA> TOMkpComIconRGBA
+        => new(new FhCallLocation("FFX-2.exe", 0x3ae920));
 
     // Re-review
     // param_8 (alpha?) -> 0x751951, SAR EAX, 0xc
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOMkpComIconNameClutRGBA(uint param_1, int param_2, int param_3, uint param_4, byte red, byte green, byte blue, int alpha);
-    public static FhMethodHandle<d_TOMkpComIconNameClutRGBA> TOMkpComIconNameClutRGBA
-        => new(new FhMethodLocation("FFX-2.exe", 0x3ae8f0));
+    public static FhCallHandle<d_TOMkpComIconNameClutRGBA> TOMkpComIconNameClutRGBA
+        => new(new FhCallLocation("FFX-2.exe", 0x3ae8f0));
 
     public BattleMenuModule() {
 

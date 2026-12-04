@@ -11,13 +11,13 @@ public partial class FormulasModule : FhModule
             int param_7, int user_hp_remain, int user_hp_max, int param_10, int param_11, int tgt_hp_remain,
             int tgt_hp_max, uint user_str, int user_str_mod, uint user_mag, int user_mag_mod, uint user_level,
             int tgt_def, int tgt_def_mod, int tgt_magdef, int tgt_magdef_mod);
-    public static FhMethodHandle<d_FUN_61B910> FUN_61B910
-        => new(new FhMethodLocation("FFX-2.exe", 0x21B910));
+    public static FhCallHandle<d_FUN_61B910> FUN_61B910
+        => new(new FhCallLocation("FFX-2.exe", 0x21B910));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate PlySave* d_MsGetSavePlayerPtr(uint chr_id);
-    public static FhMethodHandle<d_MsGetSavePlayerPtr> MsGetSavePlayerPtr
-        => new(new FhMethodLocation("FFX-2.exe", 0x20CC10));
+    public static FhCallHandle<d_MsGetSavePlayerPtr> MsGetSavePlayerPtr
+        => new(new FhCallLocation("FFX-2.exe", 0x20CC10));
 
     public FormulasModule() { }
 
@@ -359,7 +359,7 @@ public partial class FormulasModule : FhModule
                         final_damage = final_damage * 5 / 4;
                     }
 
-                    double celestial_multiplier = 0.5 + ((double)user_remaining_mp / user_max_mp);
+                    double celestial_multiplier = 0.5 + ((double)user_hp_remain / user_hp_max);
                     final_damage = (int)(final_damage * celestial_multiplier);
 
                 }

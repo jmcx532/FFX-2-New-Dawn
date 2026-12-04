@@ -12,8 +12,8 @@ public partial class QOLModule : FhModule
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate uint d_MsCommandExe(uint chr_id, int arg2, int arg3);
-    public static FhMethodHandle<d_MsCommandExe> MsCommandExe
-        => new(new FhMethodLocation("FFX-2.exe", 0x2402c0));
+    public static FhCallHandle<d_MsCommandExe> MsCommandExe
+        => new(new FhCallLocation("FFX-2.exe", 0x2402c0));
 
     public QOLModule() { }
 

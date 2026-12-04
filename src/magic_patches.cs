@@ -12,13 +12,13 @@ public partial class MagicPatchesModule : FhModule
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_MsSetDamage(uint arg1, uint arg2, uint arg3);
-    public static FhMethodHandle<d_MsSetDamage> MsSetDamage =>
-        new(new FhMethodLocation("FFX-2.exe", 0x21B150));
+    public static FhCallHandle<d_MsSetDamage> MsSetDamage =>
+        new(new FhCallLocation("FFX-2.exe", 0x21B150));
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_MsSetDamageMotion(uint arg1, uint arg2, uint arg3);
-    public static FhMethodHandle<d_MsSetDamageMotion> MsSetDamageMotion =>
-        new(new FhMethodLocation("FFX-2.exe", 0x21B240));
+    public static FhCallHandle<d_MsSetDamageMotion> MsSetDamageMotion =>
+        new(new FhCallLocation("FFX-2.exe", 0x21B240));
 
     public MagicPatchesModule() { }
 

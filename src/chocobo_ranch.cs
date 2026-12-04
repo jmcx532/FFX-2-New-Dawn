@@ -13,8 +13,8 @@ public partial class ChocoboRanchModule : FhModule
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_MsBattleExe(uint arg1, uint arg2, uint arg3, uint arg4);
-    public static FhMethodHandle<d_MsBattleExe> MsBattleExe =>
-        new(new FhMethodLocation("FFX-2.exe", 0x2076c0));
+    public static FhCallHandle<d_MsBattleExe> MsBattleExe =>
+        new(new FhCallLocation("FFX-2.exe", 0x2076c0));
 
     public ChocoboRanchModule() { }
 

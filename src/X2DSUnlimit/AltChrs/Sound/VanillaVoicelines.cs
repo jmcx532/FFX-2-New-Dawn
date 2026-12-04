@@ -147,10 +147,10 @@ public static class VanillaVoicelines {
     new() { Offset = 0x1200, Value = 0x4e463a20 }, // 132004 - "Here goes"
     new() { Offset = 0x1208, Value = 0x4e563a20 }, // 132005 - "I've got it"
     new() { Offset = 0x1210, Value = 0x4e663a20 }, // 132006 - "That's enough from you!"
-    // Eject
-    new() { Offset = 0x1228, Value = 0x4e564020 }, // 132101 - "Hope you like to travel!"
-    new() { Offset = 0x1230, Value = 0x4e664020 }, // 132102 - "You're outta here!"
-    new() { Offset = 0x1238, Value = 0x4e764020 }, // 132103 - "This is goodbye!"
+    // Eject -> Shock
+    new() { Offset = 0x1228, Value = 0x4eD6E220 },
+    new() { Offset = 0x1230, Value = 0x4eE6E220 },
+    new() { Offset = 0x1238, Value = 0x4eF6E220 },
     // Scan
     new() { Offset = 0x1240, Value = 0x4e964620 }, // 132201 - "Let's take a look"
     new() { Offset = 0x1248, Value = 0x4ea64620 }, // 132202 - "So what's your weakness?"
