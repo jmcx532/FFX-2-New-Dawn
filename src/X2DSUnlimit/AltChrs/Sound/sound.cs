@@ -16,7 +16,7 @@ public partial class X2DSUnlimitModule : FhModule {
     public void h_MsBtlChrGetMem() {
 
         FFX2.FhCall.MsBtlChrGetMem.chain_from(h_MsBtlChrGetMem).fnptr!();
-        system_01_addr = FhUtil.get_at<nint>(0x9F782C); 
+        system_01_addr = FhUtil.get_at<nint>(0x9F782C);
 
     }
 
@@ -106,6 +106,21 @@ public partial class X2DSUnlimitModule : FhModule {
             if (chr_model == 0x113F) {
                 return 22319;
             }
+            // Leblanc
+            if (chr_model == 0x1083)
+            {
+                return 22253;
+            }
+            // Logos
+            if (chr_model == 0x1082)
+            {
+                return 22247;
+            }
+            // Ormi
+            if (chr_model == 0x1081)
+            {
+                return 22243;
+            }
         }
 
         return original_result;
@@ -115,10 +130,10 @@ public partial class X2DSUnlimitModule : FhModule {
 
 
     /// <summary>
-    /// 
+    ///
     /// 534a70 - plays character IOP sound
     /// Usage: Mute YRPs SFX (hurt etc.)
-    /// 
+    ///
     /// </summary>
     /// <param name="param_1"></param> //Pointer to a pointer, to a pointer to fmodex.dll
     /// <param name="voice_integer"></param>
@@ -130,7 +145,7 @@ public partial class X2DSUnlimitModule : FhModule {
     /// <param name="param_8"></param>
     /// <param name="param_9"></param> //pointer to start of VoiceIDMapper.txt
     public unsafe void h_FUN_534BD0(int* param_1, int voice_integer, int param_3, int param_4,/*FMODCHANNELINDEX*/ int param_5, int param_6, int* param_7, int* param_8, int* param_9) {
-        
+
         Chr* y_chr = FFX2.FhCall.MsGetChr.fnptr!(0);
         Chr* r_chr = FFX2.FhCall.MsGetChr.fnptr!(1);
         Chr* p_chr = FFX2.FhCall.MsGetChr.fnptr!(2);
@@ -145,7 +160,7 @@ public partial class X2DSUnlimitModule : FhModule {
 
         //switch statement to stop battle_iop lines playing when character model has been swapped - hurt sound, attack hya
         switch (voice_integer) {
-            
+
             //Yuna's IOP lines
             case < 11: //0A 00 00 00 is Yuna's last IOP voiceline integer
                 //if Yuna is in Freelancer /Leblanc Goon, break, return early to mute her IOP Sounds
@@ -171,7 +186,7 @@ public partial class X2DSUnlimitModule : FhModule {
                 else {
                     return;
                 }
-            case 0x21: 
+            case 0x21:
             case 0x24:
                     if (y_in_vanilla_ds) {
                     break;
