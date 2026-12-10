@@ -34,7 +34,7 @@ public partial class CustomHelpStringsModule : FhModule
         new(new FhCallLocation("FFX-2.exe", 0x392ca0));
 
 
-    private static nint[] command_help_strings = new nint[20];
+    private static nint[] command_help_strings = new nint[26];
     private static string[] _command_help_strings = [
         "Attack one enemy, piercing certain kinds of armor. User gains 1 MP.", // P. Attack
         "Attack one enemy. User gains 1 MP.", // Attack
@@ -56,6 +56,14 @@ public partial class CustomHelpStringsModule : FhModule
         "Attack with bullets containing fiend skills. 1 MP is refunded per hit.", // Blue Bullet
         "Boost the user's Strength but lose control of her actions. Restores MP.", // Berserk
         "Dance to sustain various effects. Regain MP while dancing.", // Dance
+
+        "Raise one ally's Strength and Defense.", // Rally
+        "Steal items from one enemy. A successful steal restores 1 MP.", // Steal
+        "Steal gil from one enemy. A successful steal restores 1 MP.", // Pilfer Gil
+        "Always steal items from one enemy. A successful steal restores 1 MP.", // Sticky Fingers
+        "Steal items and damage one enemy. A successful steal restores 1 MP.", // Mug, Mugger Ghiki
+        "Steal gil and damage one enemy. A successful steal restores 1 MP.", // Nab Gil, Sneaky Ghiki
+
     ];
 
     // Module constructor
@@ -175,6 +183,26 @@ public partial class CustomHelpStringsModule : FhModule
             case 0x300c:
                 ptr_help = (byte*)command_help_strings[19];
                 break;
+            case 0x3225:
+                ptr_help = (byte*)command_help_strings[20];
+                break;
+            case 0x30bf:
+                ptr_help = (byte*)command_help_strings[21];
+                break;
+            case 0x30c0:
+                ptr_help = (byte*)command_help_strings[22];
+                break;
+            case 0x30c4:
+                ptr_help = (byte*)command_help_strings[23];
+                break;
+            case 0x30d5:
+            case 0x3174:
+                ptr_help = (byte*)command_help_strings[24];
+                break;
+            case 0x30db:
+            case 0x3175:
+                ptr_help = (byte*)command_help_strings[25];
+                break;
 
         }
 
@@ -290,6 +318,26 @@ public partial class CustomHelpStringsModule : FhModule
                     break;
                 case 0x300c:
                     pkt->help_loc = command_help_strings[19];
+                    break;
+                case 0x3225:
+                    pkt->help_loc = command_help_strings[20];
+                    break;
+                case 0x30bf:
+                    pkt->help_loc = command_help_strings[21];
+                    break;
+                case 0x30c0:
+                    pkt->help_loc = command_help_strings[22];
+                    break;
+                case 0x30c4:
+                    pkt->help_loc = command_help_strings[23];
+                    break;
+                case 0x30d5:
+                case 0x3174:
+                    pkt->help_loc = command_help_strings[24];
+                    break;
+                case 0x30db:
+                case 0x3175:
+                    pkt->help_loc = command_help_strings[25];
                     break;
 
             }

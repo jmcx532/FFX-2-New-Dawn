@@ -806,7 +806,7 @@ public partial class APSystemModule : FhModule {
                 uint user_dressphere = *(ushort*)(user_addr + 0x86a);
 
                 // Attack commands restores 1 MP
-                if ((com_id >= 0x302C && com_id <= 0x3031) || com_id == 0x306D || com_id == 0x3123 || com_id == 0x312E || com_id == 0x312F || com_id == 0x321b) {
+                if ((com_id >= 0x302C && com_id <= 0x3031) || com_id == 0x306D || com_id == 0x3123 || com_id == 0x312E || com_id == 0x321b) {
 
                     // Yuna Trainer restores 2
                     if (user_dressphere == 0x500C)

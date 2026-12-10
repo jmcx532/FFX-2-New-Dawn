@@ -675,9 +675,9 @@ public partial class X2DSUnlimitModule : FhModule {
         rikku_freelancer.abilities[5].requirement = 0x321e;
         rikku_freelancer.abilities[5].ability = 0x321F; // Slow Shot
         rikku_freelancer.abilities[6].requirement = 0x3220;
-        rikku_freelancer.abilities[6].ability = 0x303A; // Table-Turner
-        rikku_freelancer.abilities[7].requirement = 0x303a;
-        rikku_freelancer.abilities[7].ability = 0x3038; // On the Level
+        rikku_freelancer.abilities[6].ability = 0x3146; // Table-Turner
+        rikku_freelancer.abilities[7].requirement = 0x3146;
+        rikku_freelancer.abilities[7].ability = 0x3147; // On the Level
         rikku_freelancer.abilities[8].requirement = 1;
         rikku_freelancer.abilities[8].ability = 0x306d; // Quick Shot;
         rikku_freelancer.abilities[9].requirement = 0x3220;
