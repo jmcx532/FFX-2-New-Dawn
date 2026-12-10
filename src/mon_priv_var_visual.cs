@@ -14,10 +14,12 @@ public partial class MonPrivVarsModule : FhModule
     public static FhCallHandle<d_TOMkpATBGauge> TOMkpATBGauge =>
         new(new FhCallLocation("FFX-2.exe", 0x3ae110));
 
+    /*
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public unsafe delegate int* d_TOAdpATBGauge(int* _ppkt, int param_1, int param_2, int param_3, float param_4, float param_5, uint param_6);
     public static FhCallHandle<d_TOAdpATBGauge> TOAdpATBGauge =>
         new(new FhCallLocation("FFX-2.exe", 0x3a0d00));
+    */
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void d_TOMkpStdWindowXYWH(int param_1, int param_2, int param_3, int param_4, int param_5);
