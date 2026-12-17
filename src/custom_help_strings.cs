@@ -34,7 +34,7 @@ public partial class CustomHelpStringsModule : FhModule
         new(new FhCallLocation("FFX-2.exe", 0x392ca0));
 
 
-    private static nint[] command_help_strings = new nint[26];
+    private static nint[] command_help_strings = new nint[27];
     private static string[] _command_help_strings = [
         "Attack one enemy, piercing certain kinds of armor. User gains 1 MP.", // P. Attack
         "Attack one enemy. User gains 1 MP.", // Attack
@@ -63,6 +63,7 @@ public partial class CustomHelpStringsModule : FhModule
         "Always steal items from one enemy. A successful steal restores 1 MP.", // Sticky Fingers
         "Steal items and damage one enemy. A successful steal restores 1 MP.", // Mug, Mugger Ghiki
         "Steal gil and damage one enemy. A successful steal restores 1 MP.", // Nab Gil, Sneaky Ghiki
+        "Additional skills.", // Extra Skills
 
     ];
 
@@ -203,6 +204,9 @@ public partial class CustomHelpStringsModule : FhModule
             case 0x3175:
                 ptr_help = (byte*)command_help_strings[25];
                 break;
+            case 0x300b:
+                ptr_help = (byte*)command_help_strings[26];
+                break;
 
         }
 
@@ -338,6 +342,9 @@ public partial class CustomHelpStringsModule : FhModule
                 case 0x30db:
                 case 0x3175:
                     pkt->help_loc = command_help_strings[25];
+                    break;
+                case 0x300b:
+                    pkt->help_loc = command_help_strings[26];
                     break;
 
             }
