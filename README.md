@@ -3,15 +3,12 @@ A [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) based, gameplay ov
 
 # Features
 
-- Turn Based battle system, with a large rework of the MP system.
-- Battle UI changes: Commands that have their recovery time reduced, or consume HP instead of MP are highlighted in a different colour.
-  
-  Some enemies have an Overdrive style gauge to telegraph when their big moves are incoming.
-- Dressphere Overhaul: stats and ability changes, plus 2 new dresspheres, with the possibility of a 3rd.
-- Monster Overhaul: Monsters and bosses have altered stats and some have changes to their AI.
-- Items, Garment Grids, Accessories and auto-abilities have also been reworked.
-- Damage formula rework: the magnitude of Stat up/down status effects have been reduced.
-- QoL fixes: easier access to the Ruin Depths in the Chocobo Ranch and Level 5 Experiment boss.
+- Turn based battles, with an E33 inspired reworking of the MP system - each class can build up their MP in different ways, then use it to unleash powerful attacks.
+- Enemies and encounters have altered stats and AI to give the player a moderate challenge.
+- Dresspheres have been reworked with new stats and abilities, plus two new dresspheres have been added.
+- Garment Grids have been edited and there are new, powerful accessories for you to build around. 
+- Battle UI changes: Commands that have their recovery time reduced, or consume HP instead of MP are highlighted in a different colour. Some enemies have an Overdrive style gauge to telegraph when their big moves are incoming.
+- QoL changes: Defeating Yojimbo unlocks the Chocobo Ranch dungeon, you can immediately rematch the Experiment at Level 5 and you can obtain all the rewards from the Thunder Plains New Cave in a single runthrough.
 
 # Prerequisites
 
