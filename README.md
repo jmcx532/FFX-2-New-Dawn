@@ -28,6 +28,10 @@ This mod requires some data files to be patched to function correctly.
 4. Run `PatchFiles.bat` which will patch your files and will create the required `efl` folder inside the mod's main `NewDawn` folder alongside the mod's DLL, manifest etc.
 5. You should now be able to launch the game and play! If you have confirmed the mod is working, it is recommended to delete the `Required File Patches` folder to free up disk space.
 
+*Ensure New Dawn loads **after** FFX-2 Turn Based for the mod to function correctly.*
+<img width="1054" height="402" alt="Screenshot 2026-12-18 224153" src="https://github.com/user-attachments/assets/c07d939f-0141-4522-9011-e2b890b01ec4" />
+
+
 # Installation - building from source
 
 # Installation when building from source
