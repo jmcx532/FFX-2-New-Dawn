@@ -1,8 +1,6 @@
 # FFX-2: New Dawn
 A [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) based, gameplay overhaul mod for FFX-2.
 
-*This mod is in an alpha/pre-alpha state, and is under development.*
-
 # Features
 
 - Turn Based battle system, with a large rework of the MP system.
