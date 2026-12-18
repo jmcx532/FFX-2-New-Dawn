@@ -15,17 +15,23 @@ A [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) based, gameplay ov
 - Damage formula rework: the magnitude of Stat up/down status effects have been reduced.
 - QoL fixes: easier access to the Ruin Depths in the Chocobo Ranch and Level 5 Experiment boss.
 
+# Prerequisites
+
+Download and install [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit).
+
+Download the [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3) as you will need to extract your own game files for patching.
+
+Download and install the [FFX-2 Turn Based](https://github.com/jmcx532/FFX-2-TurnBased) mod.
+
 # Installation
 
 This mod requires some data files to be patched to function correctly.
 
-1. Download a release, or build from source, and copy the files from: `bin\_\net10.0\win-x86\publish` or the downloaded release  folder into your Fahrenheit `mods\NewDawn` folder.
-
-2. Download the [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3) and extract the `ffx_ps2` folder from `YOUR_STEAM_LIBRARY\FINAL FANTASY FFX&FFX-2 HD Remaster\data\FFX2_Data.vbf` and place it in: `\Required File Patches\PlaceYourFilesHere`.
-
-3. Now run `PatchFiles.bat` which will apply the patches to your files. This will create a directory in the `Output` folder called `efl` which will contain the patched files: `efl\x2\ffx_ps2...`
-
-Copy the `efl` folder into the `fahrenheit\mods\NewDawn` folder.
+1. Download a release zip from the 'Releases' page. In Fahrenheit's mod manager, under 'Mods', select 'Install Mod' and select the mod .zip you just downloaded.
+2. Navigate to `YOUR_STEAM_LIBRARY\FINAL FANTASY FFX&FFX-2 HD Remaster\fahrenheit\mods\NewDawn\Required File Patches\`.
+3. Using the [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3),  extract the `ffx_ps2` folder from `YOUR_STEAM_LIBRARY\FINAL FANTASY FFX&FFX-2 HD Remaster\data\FFX2_Data.vbf`, and place it into `PlaceYourFilesHere`.
+4. Run `PatchFiles.bat` which will patch your files and will create the required `efl` folder inside the mod's main `NewDawn` folder alongside the mod's DLL, manifest etc.
+5. You should now be able to launch the game and play! If you have confirmed the mod is working, it is recommended to delete the `Required File Patches` folder to free up disk space.
 
 # Credits
 [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) - The Fahrenheit crew
