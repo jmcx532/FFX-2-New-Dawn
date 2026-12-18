@@ -34,15 +34,13 @@ This mod requires some data files to be patched to function correctly.
 
 # Installation - building from source
 
-# Installation when building from source
-
 This mod requires some data files to be patched to function correctly.
 
 1. Clone this repository.
 2. Download the [VBF Browser](https://www.nexusmods.com/finalfantasy12/mods/3) and extract the `ffx_ps2` folder from `YOUR_STEAM_LIBRARY\FINAL FANTASY FFX&FFX-2 HD Remaster\data\FFX2_Data.vbf` to a location of your choosing. 
 3. Copy the extracted `ffx_ps2` folder into `Required File Patches\PlaceYourFilesHere`
 4. Now run `PatchFiles.bat` which will apply the patches to your files. This should have created an `efl` folder containing the patched game files inside the `NewDawn` folder, alongside the project and solution files.
-6. You can now open the solution and build it. You can copy the build result to `YOUR_STEAM_LIBRARY\FINAL FANTASY FFX&FFX-2 HD Remaster\fahrenheit\mods\NewDaen` 
+6. You can now open the solution and build it. You can copy the build result to `YOUR_STEAM_LIBRARY\FINAL FANTASY FFX&FFX-2 HD Remaster\fahrenheit\mods\NewDawn` 
 
 # Credits
 [Fahrenheit](https://github.com/fahrenheit-crew/fahrenheit) - The Fahrenheit crew
