@@ -29,7 +29,8 @@ This mod requires some data files to be patched to function correctly.
 5. You should now be able to launch the game and play! If you have confirmed the mod is working, it is recommended to delete the `Required File Patches` folder to free up disk space.
 
 *Ensure New Dawn loads **after** FFX-2 Turn Based for the mod to function correctly.*
-<img width="1054" height="402" alt="Screenshot 2026-12-18 224153" src="https://github.com/user-attachments/assets/c07d939f-0141-4522-9011-e2b890b01ec4" />
+<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/a0492a1d-f470-49b5-a8f6-c66e058aa8c4" />
+<img width="500" height="200" alt="Screenshot 2026-12-18 224153" src="https://github.com/user-attachments/assets/c07d939f-0141-4522-9011-e2b890b01ec4" />
 
 
 # Installation - building from source
