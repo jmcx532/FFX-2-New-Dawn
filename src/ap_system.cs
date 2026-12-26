@@ -216,7 +216,7 @@ public partial class APSystemModule : FhModule {
 
         if ( (((tgt_status_map >> 8) & 1) == 1) && damage_buffer_status->damage_mp < 0) { damage_buffer_status->damage_mp = 0; } // Curse prevents MP restoration
 
-        return FUN_002428E0.chain_from(h_FUN_002428E0).fnptr(user_id, chr_user, target_id, chr_target, damage_buffer_status, param_6, com_id, param_8, param_9, param_10);
+        return FUN_002428E0.chain_from(h_FUN_002428E0).fnptr!(user_id, chr_user, target_id, chr_target, damage_buffer_status, param_6, com_id, param_8, param_9, param_10);
     }
 
     /// <summary>
