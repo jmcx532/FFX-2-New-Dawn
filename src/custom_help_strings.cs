@@ -1,4 +1,6 @@
-﻿namespace Fahrenheit.Mods.NewDawn;
+﻿using TerraFX.Interop.Windows;
+
+namespace Fahrenheit.Mods.NewDawn;
 
 [FhLoad(FhGameId.FFX2)]
 public partial class CustomHelpStringsModule : FhModule
@@ -68,8 +70,13 @@ public partial class CustomHelpStringsModule : FhModule
     ];
 
     // Module constructor
-    public unsafe CustomHelpStringsModule() {
+    public CustomHelpStringsModule() {
 
+    }
+
+    private static bool HELP_STRINGS_CONSTRUCTED = false;
+    public unsafe void construct_help_strings()
+    {
         // TODO: Remove the IMPLICIT_CJK_EXTENSION flag once names are fully translated
         for (int i = 0; i < command_help_strings.Length; i++)
         {
@@ -78,6 +85,7 @@ public partial class CustomHelpStringsModule : FhModule
             void* help_ptr = NativeMemory.AllocZeroed((nuint)com_help_len + 1);
             _ = FhEncoding.encode(com_help_utf8, new(help_ptr, com_help_len), flags: FhEncodingFlags.IMPLICIT_CJK_EXTENSION);
             command_help_strings[i] = (nint)help_ptr;
+            HELP_STRINGS_CONSTRUCTED = true;
         }
     }
 
@@ -97,6 +105,11 @@ public partial class CustomHelpStringsModule : FhModule
     /// <param name="id"></param>
     public unsafe void h_FUN_0035D100(uint id)
     {
+        if (!HELP_STRINGS_CONSTRUCTED)
+        {
+            construct_help_strings();
+        }
+
         byte* ptr_help = null;
         uint out_data_base = 0;
 
@@ -241,7 +254,12 @@ public partial class CustomHelpStringsModule : FhModule
         uint out_data_base = 0;
         ushort* puVar4;
 
-        if((id >> 0xc & 0xfff) == 3)
+        if (!HELP_STRINGS_CONSTRUCTED)
+        {
+            construct_help_strings();
+        }
+
+        if ((id >> 0xc & 0xfff) == 3)
         {
             puVar4 = (ushort*)h_MsGetComData((uint)id, (byte*)&out_data_base);
             int com_addr = (int)puVar4;
